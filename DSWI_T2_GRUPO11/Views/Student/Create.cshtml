@@ -1,0 +1,75 @@
+﻿@model DSWI_T2_GRUPO11.Models.Student
+
+@{
+    ViewData["Title"] = "Registro de estudiantes";
+}
+
+<div class="container mt-4">
+
+    <h2>Registro de estudiantes</h2>
+    <hr />
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <form asp-controller="Student"
+          asp-action="Create"
+          method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Nombre completo</label>
+            <input asp-for="Name"
+                   class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Fecha de nacimiento</label>
+            <input asp-for="DateOfBirth"
+                   type="date"
+                   class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Correo electrónico</label>
+            <input asp-for="Email"
+                   type="email"
+                   class="form-control" required />
+        </div>
+
+        <h5>Asignación de cursos</h5>
+
+        @foreach (var course in ViewBag.Courses)
+        {
+            <div class="form-check mb-2">
+                <input type="checkbox"
+                       name="courseIds"
+                       value="@course.Id"
+                       id="course_@course.Id"
+                       class="form-check-input" />
+
+                <label class="form-check-label"
+                       for="course_@course.Id">
+                    @course.Name (@course.Credit créditos)
+                </label>
+            </div>
+        }
+
+        <button type="submit" class="btn btn-primary mt-3">
+            Registrar estudiante
+        </button>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-secondary mt-3">
+            Cancelar
+        </a>
+
+    </form>
+</div>
