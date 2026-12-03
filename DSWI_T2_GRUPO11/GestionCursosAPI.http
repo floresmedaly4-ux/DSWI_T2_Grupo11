@@ -1,0 +1,30 @@
+
+@GestionCursosAPI_HostAddress = http://localhost:5286
+
+### 1. Obtener todos los cursos (GET)
+GET {{GestionCursosAPI_HostAddress}}/api/Cursos
+Accept: application/json
+
+### 2. Buscar curso por ID (GET)
+GET {{GestionCursosAPI_HostAddress}}/api/Cursos/1
+Accept: application/json
+
+### 3. Registrar un nuevo curso (POST)
+POST {{GestionCursosAPI_HostAddress}}/api/Cursos
+Content-Type: application/json
+
+{
+  "nombre": "Desarrollo de Software",
+  "credito": 5,
+  "descripcion": "Programación de aplicaciones"
+}
+
+### 4. Actualizar un curso (PUT)
+PUT {{GestionCursosAPI_HostAddress}}/api/Cursos/1
+Content-Type: application/json
+
+{
+  "nombre": "Programación Avanzada",
+  "credito": 5,
+  "descripcion": "Curso actualizado"
+}
