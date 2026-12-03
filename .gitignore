@@ -1,0 +1,10 @@
+# Archivos temporales de Visual Studio
+.vs/
+bin/
+obj/
+
+# Configuraciones personales
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
