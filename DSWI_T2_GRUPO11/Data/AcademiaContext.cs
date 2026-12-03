@@ -22,33 +22,21 @@ public partial class AcademiaContext : DbContext
     {
         modelBuilder.Entity<Course>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Courses__3214EC079084B8E4");
-
-            entity.Property(e => e.Description).HasMaxLength(255);
-            entity.Property(e => e.Name).HasMaxLength(100);
+            entity.HasKey(e => e.Id).HasName("PK__Courses__3214EC0754C9117D");
         });
 
         modelBuilder.Entity<Student>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Students__3214EC075F57289C");
-
-            entity.HasIndex(e => e.Email, "UQ__Students__A9D10534A7FD5B6D").IsUnique();
-
-            entity.Property(e => e.Email).HasMaxLength(100);
-            entity.Property(e => e.Name).HasMaxLength(100);
+            entity.HasKey(e => e.Id).HasName("PK__Students__3214EC07FDAC3165");
         });
 
         modelBuilder.Entity<StudentCourse>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__StudentC__3214EC07F70E5FC8");
+            entity.HasKey(e => e.Id).HasName("PK__StudentC__3214EC07730556F6");
 
-            entity.HasOne(d => d.Course).WithMany(p => p.StudentCourses)
-                .HasForeignKey(d => d.CourseId)
-                .HasConstraintName("FK__StudentCo__Cours__5070F446");
+            entity.HasOne(d => d.Course).WithMany(p => p.StudentCourses).HasConstraintName("FK__StudentCo__Cours__3D5E1FD2");
 
-            entity.HasOne(d => d.Student).WithMany(p => p.StudentCourses)
-                .HasForeignKey(d => d.StudentId)
-                .HasConstraintName("FK__StudentCo__Stude__4F7CD00D");
+            entity.HasOne(d => d.Student).WithMany(p => p.StudentCourses).HasConstraintName("FK__StudentCo__Stude__3C69FB99");
         });
 
         OnModelCreatingPartial(modelBuilder);

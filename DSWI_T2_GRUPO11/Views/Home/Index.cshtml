@@ -1,8 +1,6 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Academia";
 }
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1>Academia · Evaluación T2</h1>
+<a asp-controller="Student" asp-action="Create" class="btn btn-primary">Registrar estudiante y asignar cursos</a>
+<a href="@Url.Content("~/api/Courses")" class="btn btn-outline-primary">Consultar API de cursos</a>

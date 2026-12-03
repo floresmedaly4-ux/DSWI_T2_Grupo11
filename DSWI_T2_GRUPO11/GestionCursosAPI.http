@@ -1,5 +1,5 @@
 
-@GestionCursosAPI_HostAddress = http://localhost:5286
+@GestionCursosAPI_HostAddress = http://localhost:5172
 
 ### 1. Obtener todos los cursos (GET)
 GET {{GestionCursosAPI_HostAddress}}/api/Cursos
